@@ -82,15 +82,20 @@
         .stall-card h4 { margin: 0; font-size: 16px; }
         .stall-card p { margin-top: 6px; font-size: 13px; color: #666; }
 
-        /* Popup */
+        /* Popup overlay */
         #stallPopup {
             position: fixed;
             inset: 0;
             background: rgba(0,0,0,0.6);
+        }
+
+        .popup-wrapper {
             display: flex;
             align-items: center;
             justify-content: center;
+            height: 100%;
         }
+
         .popup-box {
             background: #fff;
             padding: 26px;
@@ -100,6 +105,7 @@
             box-shadow: 0 18px 40px rgba(0,0,0,0.25);
             position: relative;
         }
+
         .popup-box span {
             position: absolute;
             top: 12px;
@@ -118,7 +124,7 @@
 </head>
 <body>
 
-<header id="formHeader">
+<header>
     <h1>Art Exhibition – Visitor Registration</h1>
     <p>Please register before entering the exhibition</p>
 </header>
@@ -179,10 +185,12 @@
 </div>
 
 <div id="stallPopup" class="hidden">
-    <div class="popup-box">
-        <span onclick="closeStall()">✕</span>
-        <h3 id="stallTitle"></h3>
-        <pre id="stallInfo" style="white-space:pre-wrap;font-family:inherit;"></pre>
+    <div class="popup-wrapper">
+        <div class="popup-box">
+            <span onclick="closeStall()">✕</span>
+            <h3 id="stallTitle"></h3>
+            <pre id="stallInfo" style="white-space:pre-wrap;font-family:inherit;"></pre>
+        </div>
     </div>
 </div>
 
@@ -205,17 +213,23 @@
 
     function autoDownloadSlip(name, code) {
         const canvas = document.createElement('canvas');
-        canvas.width = 600; canvas.height = 300;
+        canvas.width = 600;
+        canvas.height = 300;
         const ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#fff'; ctx.fillRect(0,0,600,300);
-        ctx.fillStyle = '#000';
-        ctx.font = '20px Arial'; ctx.fillText('Art Exhibition Entry Slip', 160, 40);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#000000';
+
+        ctx.font = '20px Arial';
+        ctx.fillText('Art Exhibition Entry Slip', 160, 40);
         ctx.font = '16px Arial';
         ctx.fillText('Name: ' + name, 40, 120);
         ctx.fillText('Registration Code: ' + code, 40, 170);
+
         const link = document.createElement('a');
         link.download = 'Entry_Slip_' + code + '.png';
-        link.href = canvas.toDataURL();
+        link.href = canvas.toDataURL('image/png');
         link.click();
     }
 
@@ -238,7 +252,7 @@
             10: `पेपर ज्वेलरी नेकलेस सेट\n\nPRICE: ₹45/- से ₹60/-`,
             11: `जूट उत्पाद\n• जूट पर्स\n• जूट बैग\n• की-रिंग\n\nPRICE:\nपर्स – ₹45/- | बैग – ₹100/- | की-रिंग – ₹20/-`
         };
-        document.getElementById('stallTitle').innerText = 'STALL ' + (n<10?'0'+n:n);
+        document.getElementById('stallTitle').innerText = 'STALL ' + (n < 10 ? '0' + n : n);
         document.getElementById('stallInfo').innerText = data[n];
         document.getElementById('stallPopup').classList.remove('hidden');
     }
