@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Art Exhibition Visitor Registration</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: "Segoe UI", Roboto, Arial, sans-serif;
+            margin: 0;
+            background: linear-gradient(135deg, #eef2f3, #d9e4ec);
+        }
+
+        header {
+            background: linear-gradient(135deg, #1f2a44, #2c3e50);
+            color: #fff;
+            padding: 28px 20px;
+            text-align: center;
+        }
+        header h1 { margin: 0; font-size: 28px; }
+        header p { margin-top: 6px; font-size: 14px; opacity: 0.9; }
+
+        .container {
+            max-width: 720px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+        }
+
+        h2, h3 { text-align: center; margin-top: 0; }
+
+        label { display: block; margin-top: 14px; font-weight: 600; }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 24px;
+            background: #2c3e50;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover { background: #1f2a44; }
+
+        .hidden { display: none; }
+
+        /* Stall cards */
+        .stall-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 14px;
+            margin-top: 20px;
+        }
+        .stall-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 18px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .stall-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 26px rgba(0,0,0,0.14);
+        }
+        .stall-card h4 { margin: 0; font-size: 16px; }
+        .stall-card p { margin-top: 6px; font-size: 13px; color: #666; }
+
+        /* Popup */
+        #stallPopup {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .popup-box {
+            background: #fff;
+            padding: 26px;
+            border-radius: 14px;
+            width: 92%;
+            max-width: 420px;
+            box-shadow: 0 18px 40px rgba(0,0,0,0.25);
+            position: relative;
+        }
+        .popup-box span {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            margin: 24px 0;
+            font-size: 14px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+<header id="formHeader">
+    <h1>Art Exhibition – Visitor Registration</h1>
+    <p>Please register before entering the exhibition</p>
+</header>
+
+<div class="container" id="formPage">
+    <h2>Visitor Details</h2>
+    <form id="visitorForm">
+        <label>Full Name</label>
+        <input type="text" name="name" required>
+
+        <label>Mobile Number</label>
+        <input type="tel" required>
+
+        <label>Email Address</label>
+        <input type="email">
+
+        <label>Category</label>
+        <select required>
+            <option>Student</option>
+            <option>Visitor</option>
+            <option>College Member</option>
+        </select>
+
+        <button type="submit">Register</button>
+    </form>
+</div>
+
+<div class="container hidden" id="welcomePage">
+    <h2>Welcome!</h2>
+    <p>Your registration is successful.</p>
+    <p>Your entry slip is downloading automatically.</p>
+
+    <hr>
+    <h3>Exhibition Information</h3>
+    <p>Welcome to the Art Exhibition. Explore paintings, handicrafts, and creative works by talented artists. Please follow gallery rules and enjoy the exhibition.</p>
+
+    <button onclick="goToHome()">Continue</button>
+</div>
+
+<div class="container hidden" id="finalPage">
+    <h2>Exhibition Guide</h2>
+    <p><strong>Name:</strong> <span id="finalName"></span></p>
+    <p><strong>Registration Code:</strong> <span id="finalCode"></span></p>
+
+    <div class="stall-grid">
+        <div class="stall-card" onclick="openStall(1)"><h4>STALL 01</h4><p>View details</p></div>
+        <div class="stall-card" onclick="openStall(2)"><h4>STALL 02</h4><p>View details</p></div>
+        <div class="stall-card" onclick="openStall(3)"><h4>STALL 03</h4><p>View details</p></div>
+        <div class="stall-card" onclick="openStall(4)"><h4>STALL 04</h4><p>View details</p></div>
+        <div class="stall-card" onclick="openStall(5)"><h4>STALL 05</h4><p>View details</p></div>
+        <div class="stall-card" onclick="openStall(6)"><h4>STALL 06</h4><p>View details</p></div>
+        <div class="stall-card" onclick="openStall(7)"><h4>STALL 07</h4><p>View details</p></div>
+        <div class="stall-card" onclick="openStall(8)"><h4>STALL 08</h4><p>View details</p></div>
+        <div class="stall-card" onclick="openStall(9)"><h4>STALL 09</h4><p>View details</p></div>
+        <div class="stall-card" onclick="openStall(10)"><h4>STALL 10</h4><p>View details</p></div>
+        <div class="stall-card" onclick="openStall(11)"><h4>STALL 11</h4><p>View details</p></div>
+    </div>
+</div>
+
+<div id="stallPopup" class="hidden">
+    <div class="popup-box">
+        <span onclick="closeStall()">✕</span>
+        <h3 id="stallTitle"></h3>
+        <pre id="stallInfo" style="white-space:pre-wrap;font-family:inherit;"></pre>
+    </div>
+</div>
+
+<footer>© 2025 Art Exhibition Committee | Visitor Entry Desk</footer>
+
+<script>
+    document.getElementById('visitorForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = this.name.value;
+        const code = 'AE-' + Math.floor(100000 + Math.random() * 900000);
+
+        document.getElementById('finalName').innerText = name;
+        document.getElementById('finalCode').innerText = code;
+
+        autoDownloadSlip(name, code);
+
+        document.getElementById('formPage').classList.add('hidden');
+        document.getElementById('welcomePage').classList.remove('hidden');
+    });
+
+    function autoDownloadSlip(name, code) {
+        const canvas = document.createElement('canvas');
+        canvas.width = 600; canvas.height = 300;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#fff'; ctx.fillRect(0,0,600,300);
+        ctx.fillStyle = '#000';
+        ctx.font = '20px Arial'; ctx.fillText('Art Exhibition Entry Slip', 160, 40);
+        ctx.font = '16px Arial';
+        ctx.fillText('Name: ' + name, 40, 120);
+        ctx.fillText('Registration Code: ' + code, 40, 170);
+        const link = document.createElement('a');
+        link.download = 'Entry_Slip_' + code + '.png';
+        link.href = canvas.toDataURL();
+        link.click();
+    }
+
+    function goToHome() {
+        document.getElementById('welcomePage').classList.add('hidden');
+        document.getElementById('finalPage').classList.remove('hidden');
+    }
+
+    function openStall(n) {
+        const data = {
+            1: `मोती क्लॉथ माला\n\nPRICE: ₹100/-`,
+            2: `स्टोन युक्त ईयररिंग्स\n\nPRICE: ₹50/- से ₹60/-`,
+            3: `साधारण ईयररिंग्स (Plain)\n\nPRICE: ₹20/- से ₹30/-`,
+            4: `हेयर सेट (Spherical डिज़ाइन)\n\nPRICE: ₹45/-`,
+            5: `क्लॉथ नेकलेस सेट (ईयररिंग्स सहित)\n\nPRICE: ₹80/- से ₹100/-`,
+            6: `चोकर सेट\n\nPRICE: ₹50/- से ₹80/-`,
+            7: `गजरा (क्लिप सहित) और बिंदी\n\nPRICE: ₹20/- से ₹35/-`,
+            8: `हेयर क्लिप | बो (Bow)\n\nPRICE: क्लिप – ₹20/- | बो – ₹15/-`,
+            9: `पेपर क्विलिंग ईयररिंग्स\n\nPRICE: ₹15/- से ₹20/-`,
+            10: `पेपर ज्वेलरी नेकलेस सेट\n\nPRICE: ₹45/- से ₹60/-`,
+            11: `जूट उत्पाद\n• जूट पर्स\n• जूट बैग\n• की-रिंग\n\nPRICE:\nपर्स – ₹45/- | बैग – ₹100/- | की-रिंग – ₹20/-`
+        };
+        document.getElementById('stallTitle').innerText = 'STALL ' + (n<10?'0'+n:n);
+        document.getElementById('stallInfo').innerText = data[n];
+        document.getElementById('stallPopup').classList.remove('hidden');
+    }
+
+    function closeStall() {
+        document.getElementById('stallPopup').classList.add('hidden');
+    }
+</script>
+
+</body>
+</html>
